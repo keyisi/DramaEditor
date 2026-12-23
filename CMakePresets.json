@@ -1,0 +1,79 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 31, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "DRAMAEDITOR_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "win-dev",
+      "displayName": "Windows x64 Debug (Ninja)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_PREFIX_PATH": "$env{EDITOR_QT_PREFIX}",
+        "DRAMAEDITOR_WITH_SQLITE3": "ON"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "win-release",
+      "displayName": "Windows x64 Release (Ninja)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_PREFIX_PATH": "$env{EDITOR_QT_PREFIX}",
+        "DRAMAEDITOR_WITH_SQLITE3": "ON",
+        "DRAMAEDITOR_WITH_FFMPEG": "ON"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "headless-domain",
+      "displayName": "Domain only, no Qt (CI / code review)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "DRAMAEDITOR_BUILD_QT_APP": "OFF",
+        "EDITOR_BUILD_MCP": "OFF",
+        "DRAMAEDITOR_WITH_SQLITE3": "OFF"
+      }
+    },
+    {
+      "name": "headless-sqlite",
+      "displayName": "Headless project persistence",
+      "inherits": "headless-domain",
+      "cacheVariables": { "DRAMAEDITOR_WITH_SQLITE3": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win-dev", "configurePreset": "win-dev" },
+    { "name": "win-release", "configurePreset": "win-release" },
+    { "name": "headless-domain", "configurePreset": "headless-domain" },
+    { "name": "headless-sqlite", "configurePreset": "headless-sqlite" }
+  ],
+  "testPresets": [
+    {
+      "name": "win-dev",
+      "configurePreset": "win-dev",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "headless-domain",
+      "configurePreset": "headless-domain",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "headless-sqlite",
+      "configurePreset": "headless-sqlite",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}

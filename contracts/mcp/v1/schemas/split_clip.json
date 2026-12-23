@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dramaeditor.local/mcp/v1/schemas/split_clip.json",
+  "title": "split_clip",
+  "description": "在片段内部按项目帧号分割；左段保留 ID，右段分配新 ID。",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "format": "uuid" },
+    "frame": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" }
+  },
+  "required": ["projectId", "clipId", "atProjectFrame", "expectedRevision", "requestId"],
+  "properties": {
+    "projectId": { "$ref": "#/$defs/id" },
+    "clipId": { "$ref": "#/$defs/id" },
+    "atProjectFrame": { "$ref": "#/$defs/frame" },
+    "expectedRevision": { "$ref": "#/$defs/frame" },
+    "requestId": { "$ref": "#/$defs/id" },
+    "approvalId": { "$ref": "#/$defs/id" }
+  }
+}

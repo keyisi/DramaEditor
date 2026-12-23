@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "resultType": "complete",
+    "isError": false,
+    "content": [{ "type": "text", "text": "在第 50 帧分割，项目修订为 13。" }],
+    "structuredContent": {
+      "apiVersion": 1,
+      "ok": true,
+      "data": {
+        "leftId": "20000000-0000-4000-8000-000000000002",
+        "rightId": "40000000-0000-4000-8000-000000000004",
+        "revision": "13",
+        "impact": { "reanchoredCount": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+#pragma once
+
+inline constexpr char kInitialSchema[] = R"drama_sql(@DRAMA_INITIAL_SCHEMA@)drama_sql";

@@ -1,0 +1,200 @@
+{
+  "apiVersion": 1,
+  "generatedFrom": "spec section 8",
+  "note": "Single source of truth for the MCP tool surface. The Go bridge, the app-side validator and the client fixtures are all generated from these entries; do not hand-edit a client. Tool order is fixed and must not be re-sorted at runtime.",
+  "errorCodes": [
+    "VALIDATION_FAILED",
+    "NOT_FOUND",
+    "FORBIDDEN",
+    "REVISION_MISMATCH",
+    "ANCHOR_CONFLICT",
+    "APPROVAL_REQUIRED",
+    "APPROVAL_DENIED",
+    "IDEMPOTENCY_CONFLICT",
+    "SOURCE_OFFLINE",
+    "SOURCE_CHANGED",
+    "UNSUPPORTED_MEDIA",
+    "OUTPUT_EXISTS",
+    "BUSY",
+    "INTERNAL"
+  ],
+  "tools": [
+    {
+      "name": "list_projects",
+      "permission": "project.read",
+      "description": "按稳定顺序分页列出授权范围内的项目。",
+      "schema": "schemas/list_projects.json",
+      "successData": "{items:[{libraryId,eventId,projectId,name,revision}],nextCursor?}",
+      "hints": { "readOnly": true, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "list_events",
+      "permission": "project.read|library.create|media.import",
+      "description": "列出授权范围内的事件，包含可写的空事件。",
+      "schema": "schemas/list_events.json",
+      "successData": "{items:[{libraryId,eventId,name,revision}],nextCursor?}",
+      "hints": { "readOnly": true, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "get_project",
+      "permission": "project.read",
+      "description": "读取项目修订、帧率、尺寸、时长与角色。",
+      "schema": "schemas/get_project.json",
+      "successData": "{libraryId,eventId,projectId,name,revision,fps:{num,den},width,height,durationFrames,roles[]}",
+      "hints": { "readOnly": true, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "list_media",
+      "permission": "project.read",
+      "description": "列出项目关联素材的显示名、资产 ID 与在线状态；不返回路径。",
+      "schema": "schemas/list_media.json",
+      "successData": "{items:[{id,name,state,duration,streams}],nextCursor?}",
+      "hints": { "readOnly": true, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "get_timeline",
+      "permission": "project.read",
+      "description": "读取时间线片段、锚点、角色、标记与字幕。",
+      "schema": "schemas/get_timeline.json",
+      "successData": "{revision,items,nextCursor?}",
+      "hints": { "readOnly": true, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "create_project",
+      "permission": "library.create",
+      "description": "在指定事件中创建项目；建库与文件授权必须在桌面完成。",
+      "schema": "schemas/create_project.json",
+      "successData": "{projectId,revision,eventRevision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "import_media",
+      "permission": "media.import",
+      "description": "按文件句柄导入素材，立即返回作业 ID。",
+      "schema": "schemas/import_media.json",
+      "successData": "{jobId,acceptedRevision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "add_clip",
+      "permission": "timeline.write",
+      "description": "向主线插入片段或创建连接片段。",
+      "schema": "schemas/add_clip.json",
+      "successData": "{clipId,revision,impact}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "move_clip",
+      "permission": "timeline.write",
+      "description": "移动片段；保持原片段类型，连接片段需传宿主与两个偏移。",
+      "schema": "schemas/move_clip.json",
+      "successData": "{revision,impact}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "trim_clip",
+      "permission": "timeline.write",
+      "description": "修剪源区间；裁掉锚点时必须显式重锚。",
+      "schema": "schemas/trim_clip.json",
+      "successData": "{revision,impact}",
+      "hints": { "readOnly": false, "destructive": true, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "split_clip",
+      "permission": "timeline.write",
+      "description": "在片段内部按项目帧号分割，左段保留 ID。",
+      "schema": "schemas/split_clip.json",
+      "successData": "{leftId,rightId,revision,impact}",
+      "hints": { "readOnly": false, "destructive": true, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "insert_gap",
+      "permission": "timeline.write",
+      "description": "插入显式间隙；beforeSegmentId 为 null 表示尾端。",
+      "schema": "schemas/insert_gap.json",
+      "successData": "{gapId,revision,impact}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "delete_segment",
+      "permission": "timeline.write",
+      "description": "波纹删除片段；连接片段需给出级联、保留间隙或重锚策略。",
+      "schema": "schemas/delete_segment.json",
+      "successData": "{revision,impact}",
+      "hints": { "readOnly": false, "destructive": true, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "set_clip_audio",
+      "permission": "metadata.write",
+      "description": "设置片段增益与静音；至少提供一项。",
+      "schema": "schemas/set_clip_audio.json",
+      "successData": "{revision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "edit_role",
+      "permission": "metadata.write",
+      "description": "创建、改名、指派或删除角色；删除被引用角色须提供同类替代。",
+      "schema": "schemas/edit_role.json",
+      "successData": "{roleId,revision}",
+      "hints": { "readOnly": false, "destructive": true, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "edit_marker",
+      "permission": "metadata.write",
+      "description": "创建、更新或删除项目标记。",
+      "schema": "schemas/edit_marker.json",
+      "successData": "{markerId,revision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "edit_caption",
+      "permission": "metadata.write",
+      "description": "创建、更新或删除字幕；单轨且禁止重叠。",
+      "schema": "schemas/edit_caption.json",
+      "successData": "{captionId,revision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "history_step",
+      "permission": "timeline.write",
+      "description": "撤销或重做；必须指定期望的历史顶项，避免误撤销他人操作。",
+      "schema": "schemas/history_step.json",
+      "successData": "{revision,historyId}",
+      "hints": { "readOnly": false, "destructive": true, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "start_export",
+      "permission": "export.run",
+      "description": "按锁定修订导出；目标以句柄给出，拒绝覆盖已有文件。",
+      "schema": "schemas/start_export.json",
+      "successData": "{jobId,sourceRevision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "get_job",
+      "permission": "jobs.read",
+      "description": "查询作业状态、阶段与产物句柄。",
+      "schema": "schemas/get_job.json",
+      "successData": "{jobId,state,stage,progress?,outputs?,error?}",
+      "hints": { "readOnly": true, "destructive": false, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "cancel_job",
+      "permission": "jobs.cancel",
+      "description": "请求取消作业；已原子发布的作业返回成功及产物句柄。",
+      "schema": "schemas/cancel_job.json",
+      "successData": "{state}",
+      "hints": { "readOnly": false, "destructive": true, "idempotent": true, "openWorld": false }
+    },
+    {
+      "name": "start_ai_job",
+      "permission": "ai.local|ai.cloud",
+      "p1": true,
+      "description": "P1：转写、静音检测或分镜建议；结果进入建议箱。",
+      "schema": "schemas/start_ai_job.json",
+      "successData": "{jobId,sourceRevision}",
+      "hints": { "readOnly": false, "destructive": false, "idempotent": true, "openWorld": true }
+    }
+  ]
+}

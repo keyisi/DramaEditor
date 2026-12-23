@@ -1,0 +1,97 @@
+UpdateCTestConfiguration  from :C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev/DartConfiguration.tcl
+Test project C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: drama_tests_domain
+
+1: Test command: C:\Users\Administrator\Documents\ChatGPT\AIGC视频助手\DramaEditor\out\build\win-dev\tests\drama_tests_domain.exe
+1: Working Directory: C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev/tests
+1: Test timeout computed to be: 10000000
+1: [  ok  ] time_math_frame_to_sample_table
+1: [  ok  ] time_math_sample_boundaries_are_absolute
+1: [  ok  ] time_math_round_trip_2997
+1: [  ok  ] time_math_srt_floor_ceil
+1: [  ok  ] time_math_exact_shared_boundary
+1: [  ok  ] time_math_muldiv_overflow_is_reported
+1: [  ok  ] time_math_muldiv_matches_reference
+1: [  ok  ] time_math_timecode_display
+1: [  ok  ] time_math_frame_limit
+1: [  ok  ] timeline_append_and_positions
+1: [  ok  ] timeline_insert_before_shifts_following_segments
+1: [  ok  ] timeline_gap_is_a_real_segment
+1: [  ok  ] timeline_connected_start_formula
+1: [  ok  ] timeline_connected_requires_host
+1: [  ok  ] timeline_connected_offsets_are_bounded
+1: [  ok  ] timeline_spec_example_split_move_trim
+1: [  ok  ] timeline_head_trim_keeps_anchor_on_same_source_frame
+1: [  ok  ] timeline_ripple_delete_collapses
+1: [  ok  ] timeline_delete_with_children_needs_a_policy
+1: [  ok  ] timeline_cascade_delete_removes_children
+1: [  ok  ] timeline_self_insert_is_a_no_op
+1: [  ok  ] timeline_split_rejects_boundaries
+1: [  ok  ] timeline_split_connected_clip_keeps_absolute_starts
+1: [  ok  ] timeline_move_keeps_clip_type
+1: [  ok  ] timeline_preview_does_not_mutate
+1: [  ok  ] timeline_audio_gain_bounds
+1: 
+1: 26 passed, 0 failed, 26 total
+1/5 Test #1: drama_tests_domain ...............   Passed    0.04 sec
+test 2
+    Start 2: drama_tests_services
+
+2: Test command: C:\Users\Administrator\Documents\ChatGPT\AIGC视频助手\DramaEditor\out\build\win-dev\tests\drama_tests_services.exe
+2: Working Directory: C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev/tests
+2: Test timeout computed to be: 10000000
+2: [  ok  ] service_append_and_revision_bump
+2: [  ok  ] service_rejects_stale_revision
+2: [  ok  ] service_idempotent_replay_returns_same_receipt
+2: [  ok  ] service_idempotency_conflict_on_different_parameters
+2: [  ok  ] service_rejects_write_without_request_key
+2: [  ok  ] service_undo_redo_round_trip
+2: [  ok  ] service_undo_requires_matching_history_head
+2: [  ok  ] service_new_edit_discards_redo_branch
+2: [  ok  ] service_noop_preserves_revision_and_redo
+2: [  ok  ] service_preview_is_side_effect_free
+2: [  ok  ] service_unknown_project_is_not_found
+2: 
+2: 11 passed, 0 failed, 11 total
+2/5 Test #2: drama_tests_services .............   Passed    0.04 sec
+test 3
+    Start 3: drama_tests_media
+
+3: Test command: C:\Users\Administrator\Documents\ChatGPT\AIGC视频助手\DramaEditor\out\build\win-dev\tests\drama_tests_media.exe
+3: Working Directory: C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev/tests
+3: Test timeout computed to be: 10000000
+3: [  ok  ] media_plan_follows_moved_and_trimmed_primary_clips
+3: [  ok  ] media_plan_rejects_gap_and_unavailable_profile
+3: 
+3: 2 passed, 0 failed, 2 total
+3/5 Test #3: drama_tests_media ................   Passed    0.03 sec
+test 4
+    Start 4: drama_tests_storage
+
+4: Test command: C:\Users\Administrator\Documents\ChatGPT\AIGC视频助手\DramaEditor\out\build\win-dev\tests\drama_tests_storage.exe
+4: Working Directory: C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev/tests
+4: Test timeout computed to be: 10000000
+4: [  ok  ] storage_round_trip_preserves_revision_and_relative_asset
+4: [  ok  ] storage_rolls_back_failed_replacement_and_rejects_stale_revision
+4: 
+4: 2 passed, 0 failed, 2 total
+4/5 Test #4: drama_tests_storage ..............   Passed    0.13 sec
+test 5
+    Start 5: drama_tests_desktop
+
+5: Test command: C:\Users\Administrator\Documents\ChatGPT\AIGC视频助手\DramaEditor\out\build\win-dev\bin\drama_tests_desktop.exe
+5: Working Directory: C:/Users/Administrator/Documents/ChatGPT/AIGC视频助手/DramaEditor/out/build/win-dev/tests
+5: Test timeout computed to be: 10000000
+5/5 Test #5: drama_tests_desktop ..............   Passed    0.15 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.40 sec

@@ -1,0 +1,29 @@
+# Build
+out/
+build/
+CMakeUserPresets.json
+
+# vcpkg
+vcpkg_installed/
+vcpkg-manifest-install.log
+
+# IDE
+.vs/
+.idea/
+*.user
+*.vcxproj*
+
+# Test / tooling
+Testing/
+*.log
+
+# Local capture artefacts (never commit customer media)
+*.mp4
+*.mov
+*.wav
+*.srt
+!fixtures/**/*.srt
+
+# Python
+__pycache__/
+*.pyc

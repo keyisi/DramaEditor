@@ -1,0 +1,15 @@
+{
+  "name": "drama-editor",
+  "version-string": "0.1.0",
+  "description": "AIGC short-drama editor - Windows x64 magnetic timeline MVP",
+  "dependencies": [
+    "sqlite3"
+  ],
+  "overrides": [],
+  "features": {
+    "ffmpeg-runtime": {
+      "description": "Link FFmpeg for probing/decoding/encoding (media layer)",
+      "dependencies": []
+    }
+  }
+}
